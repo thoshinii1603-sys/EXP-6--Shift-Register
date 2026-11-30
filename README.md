@@ -20,67 +20,46 @@ else Q <= {Q[2:0], sin};   // shift left, sin enters at LSB
 Serial output: sout = Q[3]   (the bit about to be shifted out)
 
 ## Design / RTL Program
-
-
-    module shift_reg (
-
+```
+module shift_reg (
     input wire clk,
-    
     input wire rst,
-    
     input wire sin,
-    
     output wire sout,
-    
     output reg [3:0] Q
-    
-    );
+);
 
-    always @(posedge clk or posedge rst) begin
-
+always @(posedge clk or posedge rst) begin
     if (rst)
-    
         Q <= 4'b0000;
-    
     else
-    
-    Q <= {Q[2:0], sin};
-   
-    end
+        Q <= {Q[2:0], sin};
+end
 
-     assign sout = Q[3];
+assign sout = Q[3];
 
-    endmodule
-
+endmodule
+```
 ## Testbench Program
+```
+module tb6;
 
-     module tb6;
+reg clk, rst, sin;
+wire sout;
+wire [3:0] Q;
 
-    reg clk, rst, sin;
-    
-    wire sout;
-    
-    wire [3:0] Q;
-
-    shift_reg uut 
-    
-     clk(clk),
-    .
-    rst(rst),
-    
+shift_reg uut (
+    .clk(clk),
+    .rst(rst),
     .sin(sin),
-    
     .sout(sout),
-    
     .Q(Q)
-     
-     );
+);
 
-    initial clk = 0;
-    
-    always #5 clk = ~clk;
+initial clk = 0;
+always #5 clk = ~clk;
 
-    initial begin
+initial begin
 
     $dumpfile("shift_reg.vcd");
     $dumpvars(0, tb6);
@@ -106,9 +85,10 @@ Serial output: sout = Q[3]   (the bit about to be shifted out)
 
     #20 $finish;
 
-    end
+end
 
-    endmodule
+endmodule
+```
 
 ## Operation / Truth Table
 
